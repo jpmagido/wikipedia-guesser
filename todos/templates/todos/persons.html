@@ -1,0 +1,33 @@
+{% extends 'todos/base.html' %}
+
+{% block title %} Banana ! {% endblock %}
+
+{% block content %}
+
+<div>
+  {% if persons %}
+  <ul>
+    {% for person in persons %}
+    <li>Id : {{person.id}}</li>
+    <li>Name : {{person.name}}</li>
+    <li>Job : {{person.job}}</li>
+    <li>Birthdate : {{person.birthdate}}</li>
+    <br>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>NO persons in database yet</p>
+  {% endif %}
+</div>
+
+<hr>
+
+<div>
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Valider</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+<html>
+  <body>
+    <form method='POST' action="{% url 'create_user' %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Valider</button>
+    </form>
+  </body>
+</html>

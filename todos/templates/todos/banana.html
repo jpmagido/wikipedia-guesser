@@ -1,0 +1,27 @@
+{% extends 'todos/base.html' %}
+
+{% block title %} Banana ! {% endblock %}
+
+{% block content %}
+<div>
+  {{name}}
+  {{age}}
+</div>
+
+<div>
+  <ul>
+    {% for skill in skills %}
+    <li> {{skill}}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div>
+  {% if skills|length > 3 %}
+  <p> {{name}} has more than 3 skills</p>
+  {% elif 'dev' in skills %}
+  <p> {{name}} is a developer</p>
+  {% endif %}
+</div>
+
+{% endblock %}

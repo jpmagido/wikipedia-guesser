@@ -1,0 +1,40 @@
+{% extends 'todos/base.html' %}
+
+{% block title %} Banana ! {% endblock %}
+
+{% block content %}
+
+<div>
+  {% if todos %}
+  <ul>
+    {% for todo in todos %}
+    <li>Id : {{todo.id}}</li>
+    {% if todo.owner %}
+    <li>Owner : {{todo.owner.name}}</li>
+    {% else %}
+    <li>Owner : has no owner </li>
+    {% endif %}
+    <li>Title : {{todo.title}}</li>
+    <li>Description : {{todo.description}}</li>
+    <li>Done ? {{todo.done}}</li>
+    <li>Deadline : {{todo.deadline}}</li>
+    <li>Priority : {{todo.priority}}</li>
+    <br>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>NO todo in database yet</p>
+  {% endif %}
+</div>
+
+<hr>
+
+<div>
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Valider</button>
+  </form>
+</div>
+
+{% endblock %}
